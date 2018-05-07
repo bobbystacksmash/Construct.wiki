@@ -1,1 +1,4 @@
-* Welcome to the Org-Mode Wiki format.
+Welcome to the Construct wiki!
+
+1. Getting Started
+ 1. [[https://github.com/bobbystacksmash/Construct/wiki/Getting-Started#installing][Install instructions]]
