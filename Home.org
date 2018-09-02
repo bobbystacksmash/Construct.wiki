@@ -1,4 +1,4 @@
 * "This, is the Construct" (wiki)
 
-1. [[https://github.com/bobbystacksmash/Construct/wiki/Getting-Started#installing][Install Guide]]
+1. [[https://github.com/bobbystacksmash/Construct/wiki/Install-Guide][Install Guide]]
 2. [[https://github.com/bobbystacksmash/Construct/wiki/Usage][Usage]]
