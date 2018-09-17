@@ -90,9 +90,9 @@ Any spaces between ~/*~ and ~@~ will downgrade the CC comment block to
 a plain-old comment.  The following table tracks CC comment block
 behaviour.
 
-| Code Snippet                       | Behaviour               |
-|------------------------------------+-------------------------|
-| ~/*@cc_on WScript.Echo("A"); @*/   | PRINTS => "A".          |
-| ~/* @cc_on WScript.Echo("B"); @*/  | Ignored by script host. |
-| ~/*@ @cc_on WScript.Echo("C"); @*/ | Ignored by script host. |
-| ~/*@cc_on WScript.Echo("D"); */    | Throws a syntax error.  |
+| Code Snippet                        | Behaviour               |
+|-------------------------------------+-------------------------|
+| ~/*@cc_on WScript.Echo("A"); @*/~   | PRINTS => "A".          |
+| ~/* @cc_on WScript.Echo("B"); @*/~  | Ignored by script host. |
+| ~/*@ @cc_on WScript.Echo("C"); @*/~ | Ignored by script host. |
+| ~/*@cc_on WScript.Echo("D"); */~    | Throws a syntax error.  |
