@@ -23,20 +23,22 @@ compatible with the scripting runtime.  For example:
 #+BEGIN_SRC javascript
   /*@cc_on
   WScript.Echo("CC enabled.");
-  /*@if (5 >= 5)
+  /*@if (@_jscript_version >= 5)
     WScript.Echo("JScript version is >= 5.");
   @else @*/
     WScript.Echo("CC is not supported.");
   /*@end @*/
 #+END_SRC
 
-The CSTSC is able to convert this non-standard JScript source in to
-ES2015 code.  Using the above example, CSTSC will rewrite the code to
-read:
+Here we see JScript CC code, identified by the use of special
+mutli-line comment syntax (~/*@ .. @*/~) and other statements
+prepended with an ~@~ symbol, such as ~@if~, ~@else~, ~@end~, etc.
+When CSTSC scans this JScript code it attempts to convert it to valid
+JavaScript, the output of which would look something like:
 
 #+BEGIN_SRC javascript
   WScript.Echo("CC enabled.");
-  if ($_jscript_version >= 5) {
+  if (5 >= 5) {
     WScript.Echo("JScript version is >= 5.");
   } else {
     WScript.Echo("CC is not supported.");
