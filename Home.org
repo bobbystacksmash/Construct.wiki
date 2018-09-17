@@ -1,4 +1,10 @@
 * Construct Wiki
 
-1. [[https://github.com/bobbystacksmash/Construct/wiki/Install-Guide][Install Guide]]
-2. [[https://github.com/bobbystacksmash/Construct/wiki/Usage][Usage]]
+** Installing
+ - [[https://github.com/bobbystacksmash/Construct/wiki/Install-Guide][Install Guide]]
+
+** Usage
+ - [[https://github.com/bobbystacksmash/Construct/wiki/Usage][Usage]]
+
+** Internals
+ - [[https://github.com/bobbystacksmash/Construct/wiki/Construct-Source-To-Source-Compiler][Construct Source-To-Source Compiler (CSTSC)]]
