@@ -4,10 +4,12 @@
 
 Construct has its own compiler which transpiles Microsoft JScript code
 in to valid ES2015 code.  Any time JScript is evaluated within
-Construct, CSTSC is invoked.  Examples of this evaluation include the
-loading of a script in to the Construct VM, or anytime running code
-wishes to perform dynamic code evaluation, either via ~eval~ or the
-~new Function()~ constructor.
+Construct, CSTSC is called upon to perform transpilation, examples
+include:
+
+ - loading code in to the Construct VM,
+ - dynamically analysing code blocks during code execution either via
+   ~eval~ or the ~Function()~ constructor.
 
 *** Conditional Compilation
 
@@ -21,13 +23,12 @@ compatible with the scripting runtime.  For example:
 #+BEGIN_SRC javascript
   /*@cc_on
   WScript.Echo("CC enabled.");
-  /*@if (@_jscript_version >= 5)
+  /*@if (5 >= 5)
     WScript.Echo("JScript version is >= 5.");
   @else @*/
     WScript.Echo("CC is not supported.");
   /*@end @*/
 #+END_SRC
-
 
 The CSTSC is able to convert this non-standard JScript source in to
 ES2015 code.  Using the above example, CSTSC will rewrite the code to
@@ -55,8 +56,9 @@ host.
 
 **** Enabling Conditional Compilation
 
-Conditional Compilation is not on by default, however it's possible to
-enable CC using one (or more) of the following:
+When the script host begins parsing the given JScript file,
+Conditional Compilation is *not* on by default - it must be enabled
+with one of the following:
 
   1. Using the ~@cc_on~ statement outside of any comments or strings.
   2. Using ~@if~ to introduce a conditional.
