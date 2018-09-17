@@ -1,0 +1,94 @@
+* Construct Source-To-Source Compiler (CSTSC)
+
+** About
+
+Construct has its own compiler which transpiles Microsoft JScript code
+in to valid ES2015 code.  Any time JScript is evaluated within
+Construct, CSTSC is invoked.  Examples of this evaluation include the
+loading of a script in to the Construct VM, or anytime running code
+wishes to perform dynamic code evaluation, either via ~eval~ or the
+~new Function()~ constructor.
+
+*** Conditional Compilation
+
+The initial version of CSTSC has been designed specifically to handle
+a unique feature of the JScript language known as "Conditional
+Compilation", or "CC" for short.  Conditional Compilation is
+Microsoft's own invention, providing a mechanism for script authors to
+test the current script host environment and evaluate code known to be
+compatible with the scripting runtime.  For example:
+
+#+BEGIN_SRC javascript
+  /*@cc_on
+  WScript.Echo("CC enabled.");
+  /*@if (@_jscript_version >= 5)
+    WScript.Echo("JScript version is >= 5.");
+  @else @*/
+    WScript.Echo("CC is not supported.");
+  /*@end @*/
+#+END_SRC
+
+
+The CSTSC is able to convert this non-standard JScript source in to
+ES2015 code.  Using the above example, CSTSC will rewrite the code to
+read:
+
+#+BEGIN_SRC javascript
+  WScript.Echo("CC enabled.");
+  if ($_jscript_version >= 5) {
+    WScript.Echo("JScript version is >= 5.");
+  } else {
+    WScript.Echo("CC is not supported.");
+  }
+#+END_SRC
+
+The following transforms have been applied:
+
+ 1. All CC comment blocks have been removed.
+ 2. All special JScript variables (those beginning ~@...~) are
+    converted to a literal value so as to avoid name collisions.
+ 3. The ~@if~ statement has been converted to a standards compliant
+    JavaScript (bracketed) if statement.
+
+By default, Construct will always play the role of a CC-aware script
+host.
+
+**** Enabling Conditional Compilation
+
+Conditional Compilation is not on by default, however it's possible to
+enable CC using one (or more) of the following:
+
+  1. Using the ~@cc_on~ statement outside of any comments or strings.
+  2. Using ~@if~ to introduce a conditional.
+  3. Using ~@set~ to introduce a new variable.
+
+Once CC has been enabled it is enabled for the remainder of the file
+and cannot be disabled.
+
+Each of these methods to enable CC _may_ optionally be wrapped inside
+a CC comment block.  A CC comment block is similar to a JavaScript
+multi-line comment (~/* */~) only the inner part of the block is
+enclosed between additional ~@~ symbols:
+
+#+BEGIN_SRC javascript
+  /* Multi-line JavaScript Comment. */
+  /*@ Conditional Compilation comment block. @*/
+#+END_SRC
+
+This syntax was designed so that script hosts which do not support CC
+regard the CC comment blocks as plain old JavaScript multi-line
+comments and ignore the CC statements within, while CC-aware script
+hosts are free to parse and CC comment blocks.
+
+In order for CC comment blocks to be evaluated, they must begin and
+end with the special CC comment block markers (~/*@~ closed by ~@*/~).
+Any spaces between ~/*~ and ~@~ will downgrade the CC comment block to
+a plain-old comment.  The following table tracks CC comment block
+behaviour.
+
+| Code Snippet                       | Behaviour               |
+|------------------------------------+-------------------------|
+| ~/*@cc_on WScript.Echo("A"); @*/   | PRINTS => "A".          |
+| ~/* @cc_on WScript.Echo("B"); @*/  | Ignored by script host. |
+| ~/*@ @cc_on WScript.Echo("C"); @*/ | Ignored by script host. |
+| ~/*@cc_on WScript.Echo("D"); */    | Throws a syntax error.  |
