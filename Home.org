@@ -7,8 +7,4 @@
  - [[https://github.com/bobbystacksmash/Construct/wiki/Usage][Usage]]
 
 ** Internals
-<<<<<<< HEAD
  - [[https://github.com/bobbystacksmash/Construct/wiki/Construct-Source-To-Source-Compiler][Construct Source-To-Source Compiler (CSTSC)]]
-=======
- - [[https://github.com/bobbystacksmash/Construct/wiki/Construct-Source-To-Source-Compiler][Construct Source To Source Compiler (CSTSC)]]
->>>>>>> e2b87b926d29d9045800ba15ce01badec8989c65
