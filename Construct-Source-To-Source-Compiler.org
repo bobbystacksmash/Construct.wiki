@@ -58,41 +58,46 @@ host.
 
 **** Enabling Conditional Compilation
 
-When the script host begins parsing the given JScript file,
-Conditional Compilation is *not* on by default - it must be enabled
-with one of the following:
+When a script host begins parsing a given JScript file, Conditional
+Compilation is off by default.  The most straightforward way to enable
+CC is to use ~@cc_on~, however this isn't the /only/ way CC can be
+enabled.  The table below outlines the different techniques for
+enabling CC.  Any references to "CC literals" shall mean "CC
+statements not enclosed between CC comments".
 
-  1. Using the ~@cc_on~ statement outside of any comments or strings.
-  2. Using ~@if~ to introduce a conditional.
-  3. Using ~@set~ to introduce a new variable.
+| Code               | CC enabled? | Remarks                             |
+|--------------------+-------------+-------------------------------------|
+| ~@cc_on~           | YES         | Enabled, CC literal.                |
+| ~@if (true) ...~   | YES         | Enabled, CC literal (no @cc_on).    |
+| ~@set @foo = 12~   | YES         | Enabled, CC literal (no @cc_on).    |
+| ~/*@cc_on ...~     | YES         | Enabled via CC comment.             |
+| ~/*@if (true) ...~ | NO          | Not enabled, no preceding ~@cc_on~. |
+| ~/*@set @x = ...~  | NO          | Not enabled, no preceding ~@cc_on~. |
 
-Once CC has been enabled it is enabled for the remainder of the file
-and cannot be disabled.
-
-Each of these methods to enable CC _may_ optionally be wrapped inside
-a CC comment block.  A CC comment block is similar to a JavaScript
-multi-line comment (~/* */~) only the inner part of the block is
-enclosed between additional ~@~ symbols:
+What this table shows is that CC code is evaluated /without/ the need
+for ~@cc_on~ only when CC literals are used.  Use of CC code between
+CC comments requires that CC be enabled.  Once a statement is
+encountered which enables CC, CC is enabled for the remainder of the
+file, best illustrated by the examples:
 
 #+BEGIN_SRC javascript
-  /* Multi-line JavaScript Comment. */
-  /*@ Conditional Compilation comment block. @*/
+  @if(true)                      // CC enabled because of @if CC literal.
+    WScript.Echo("Hello");       // PRINTS => "Hello"
+  @end
+
+  /*@if (true)                   // Eval'd because line #1 enabled CC
+    WScript.Echo("World!");      // PRINTS => "World!"
+  @end @*/
 #+END_SRC
+#+CAPTION Enabling CC using a CC literal '@if'.
 
-This syntax was designed so that script hosts which do not support CC
-regard the CC comment blocks as plain old JavaScript multi-line
-comments and ignore the CC statements within, while CC-aware script
-hosts are free to parse and CC comment blocks.
+#+BEGIN_SRC javascript
+  /*@if(true)                    // CC is not yet enabled.
+    WScript.Echo("Hello");       // Ignored.
+  @end @*/
 
-In order for CC comment blocks to be evaluated, they must begin and
-end with the special CC comment block markers (~/*@~ closed by ~@*/~).
-Any spaces between ~/*~ and ~@~ will downgrade the CC comment block to
-a plain-old comment.  The following table tracks CC comment block
-behaviour.
-
-| Code Snippet                        | Behaviour               |
-|-------------------------------------+-------------------------|
-| ~/*@cc_on WScript.Echo("A"); @*/~   | PRINTS => "A".          |
-| ~/* @cc_on WScript.Echo("B"); @*/~  | Ignored by script host. |
-| ~/*@ @cc_on WScript.Echo("C"); @*/~ | Ignored by script host. |
-| ~/*@cc_on WScript.Echo("D"); */~    | Throws a syntax error.  |
+  @if (true)                     // CC enabled because of @if CC literal.
+    WScript.Echo("World!");      // PRINTS => "World!"
+  @end @
+#+END_SRC
+#+CAPTION CC is NOT enabled for the first block.
