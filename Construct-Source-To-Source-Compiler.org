@@ -89,7 +89,7 @@ file, best illustrated by the examples:
     WScript.Echo("World!");      // PRINTS => "World!"
   @end @*/
 #+END_SRC
-#+CAPTION Enabling CC using a CC literal '@if'.
+/Enabling CC using a CC literal ~@if~/
 
 #+BEGIN_SRC javascript
   /*@if(true)                    // CC is not yet enabled.
@@ -100,4 +100,4 @@ file, best illustrated by the examples:
     WScript.Echo("World!");      // PRINTS => "World!"
   @end @
 #+END_SRC
-#+CAPTION CC is NOT enabled for the first block.
+/CC is NOT enabled for the first block./
