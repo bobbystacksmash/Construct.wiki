@@ -5,6 +5,7 @@
 
 ** Usage
  - [[https://github.com/bobbystacksmash/Construct/wiki/Configuration][Configuration]]
+ - [[https://github.com/bobbystacksmash/Construct/wiki/Writing-Reporters][Writing Reporters]]
 
 ** Internals
  - [[https://github.com/bobbystacksmash/Construct/wiki/Construct-Source-To-Source-Compiler][Construct Source-To-Source Compiler (CSTSC)]]
